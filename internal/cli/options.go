@@ -8,9 +8,10 @@ type Options struct {
 	Model   string
 	Timeout time.Duration
 
-	PrintOnly     bool
-	Yes           bool
-	ShowContext   bool
-	ShowVersion   bool
-	ShowHelp      bool
+	PrintOnly   bool
+	Yes         bool
+	Force       bool
+	ShowContext bool
+	ShowVersion bool
+	ShowHelp    bool
 }

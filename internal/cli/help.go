@@ -22,6 +22,7 @@ Flags:
   -v, --version       print version
       --print         print only the command (do not run)
   -y, --yes           run without asking (refused if dangerous)
+      --force         allow --yes to run a dangerous command
       --context       print detected OS, shell, and tools
       --model name    model to use (default: grok-4.6)
       --timeout dur   API timeout (default: 45s)

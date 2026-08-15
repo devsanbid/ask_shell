@@ -22,8 +22,8 @@ func TestParseQueryAndFlags(t *testing.T) {
 		},
 		{
 			name: "flags after query",
-			args: []string{"list", "docker", "images", "--print", "--yes"},
-			want: Options{Query: "list docker images", PrintOnly: true, Yes: true, Timeout: defaultTimeout},
+			args: []string{"list", "docker", "images", "--print", "--yes", "--force"},
+			want: Options{Query: "list docker images", PrintOnly: true, Yes: true, Force: true, Timeout: defaultTimeout},
 		},
 		{
 			name: "model equals form",

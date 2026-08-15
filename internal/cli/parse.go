@@ -33,6 +33,8 @@ func Parse(args []string) (Options, error) {
 			opts.PrintOnly = true
 		case arg == "-y", arg == "--yes":
 			opts.Yes = true
+		case arg == "--force":
+			opts.Force = true
 		case arg == "--context":
 			opts.ShowContext = true
 		case flag == "--model":
