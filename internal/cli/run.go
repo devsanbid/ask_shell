@@ -45,19 +45,24 @@ func Run(argv []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 2
 	}
 
-	cfg, err := config.Load()
+	cfg := config.Load()
+	if opts.Model != "" {
+		cfg.Model = opts.Model
+	}
+	if opts.Provider != "" {
+		cfg.Provider = opts.Provider
+	}
+
+	translator, err := ai.NewTranslator(cfg)
 	if err != nil {
 		fmt.Fprintf(stderr, "ask: %v\n", err)
 		return 2
-	}
-	if opts.Model != "" {
-		cfg.Model = opts.Model
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), opts.Timeout)
 	defer cancel()
 
-	sug, err := ai.NewClient(cfg, nil).Translate(ctx, opts.Query, info)
+	sug, err := translator.Translate(ctx, opts.Query, info)
 	if err != nil {
 		fmt.Fprintf(stderr, "ask: %v\n", err)
 		return 1

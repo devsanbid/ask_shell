@@ -43,6 +43,12 @@ func Parse(args []string) (Options, error) {
 				return Options{}, err
 			}
 			opts.Model = v
+		case flag == "--provider":
+			v, err := takeValue("--provider", value, hasValue, args, &i)
+			if err != nil {
+				return Options{}, err
+			}
+			opts.Provider = strings.ToLower(strings.TrimSpace(v))
 		case flag == "--timeout":
 			v, err := takeValue("--timeout", value, hasValue, args, &i)
 			if err != nil {

@@ -4,9 +4,10 @@ import "time"
 
 // Options is the parsed command line for one invocation.
 type Options struct {
-	Query   string
-	Model   string
-	Timeout time.Duration
+	Query    string
+	Model    string
+	Provider string
+	Timeout  time.Duration
 
 	PrintOnly   bool
 	Yes         bool

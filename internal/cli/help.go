@@ -24,13 +24,15 @@ Flags:
   -y, --yes           run without asking (refused if dangerous)
       --force         allow --yes to run a dangerous command
       --context       print detected OS, shell, and tools
+      --provider name auto, grok (CLI login), or api (XAI_API_KEY)
       --model name    model to use (default: grok-4.6)
-      --timeout dur   API timeout (default: 45s)
+      --timeout dur   request timeout (default: 45s)
 
 Environment:
-  XAI_API_KEY         required API key
+  ASK_PROVIDER        auto (default), grok, or api
   ASK_MODEL           default model if --model is omitted
   ASK_BASE_URL        API base URL (default: https://api.x.ai/v1)
+  XAI_API_KEY         only needed for --provider api
 `
 
 func writeHelp(w io.Writer) {

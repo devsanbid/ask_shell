@@ -7,7 +7,9 @@ ask "how to see all images in docker"
 # docker images
 ```
 
-`ask` inspects your OS, shell, and PATH, sends that context to [xAI](https://docs.x.ai), and prints one command. It does not run anything until you confirm.
+`ask` inspects your OS, shell, and PATH, asks Grok for one command, and does not run it until you confirm.
+
+By default it uses the **Grok CLI you already logged into** (`grok login`). That is your grok.com / SuperGrok account, not a paid `XAI_API_KEY`.
 
 ## Install
 
@@ -22,19 +24,27 @@ make build            # writes ./bin/ask
 
 Make sure `~/.local/bin` is on your `PATH`.
 
-## API key
+## Backend
 
-Get a key from [console.x.ai](https://console.x.ai) and export it:
+Default (`--provider auto`):
+
+1. Use `grok` if it is installed and you have run `grok login`
+2. Otherwise use the paid xAI API if `XAI_API_KEY` is set
 
 ```bash
-export XAI_API_KEY=...
+ask "how to see all images in docker"          # prefers Grok CLI
+ask --provider grok "disk usage"
+ask --provider api "disk usage"               # requires XAI_API_KEY
 ```
+
+Grok CLI and the xAI API are **different products**. The CLI uses your grok.com subscription. The API at [console.x.ai](https://console.x.ai) is billed separately and needs credits.
 
 Optional:
 
 ```bash
+export ASK_PROVIDER=grok
 export ASK_MODEL=grok-4.6
-export ASK_BASE_URL=https://api.x.ai/v1
+export XAI_API_KEY=...          # only for --provider api
 ```
 
 ## Usage
@@ -53,7 +63,8 @@ ask --context
 | `--force` | allow `--yes` on a dangerous command |
 | `--context` | print detected OS, shell, and tools |
 | `--model` | override `ASK_MODEL` |
-| `--timeout` | API timeout (default `45s`) |
+| `--provider` | `auto` (default), `grok`, or `api` |
+| `--timeout` | request timeout (default `45s`) |
 
 Piped or non-interactive output prints just the command, so this works:
 

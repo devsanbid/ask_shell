@@ -27,8 +27,8 @@ func TestParseQueryAndFlags(t *testing.T) {
 		},
 		{
 			name: "model equals form",
-			args: []string{"--model=grok-4.6", "disk", "usage"},
-			want: Options{Query: "disk usage", Model: "grok-4.6", Timeout: defaultTimeout},
+			args: []string{"--model=grok-4.6", "--provider", "grok", "disk", "usage"},
+			want: Options{Query: "disk usage", Model: "grok-4.6", Provider: "grok", Timeout: defaultTimeout},
 		},
 		{
 			name: "timeout next arg",
