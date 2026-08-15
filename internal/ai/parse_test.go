@@ -23,7 +23,7 @@ func TestParseSuggestion(t *testing.T) {
 		},
 		{
 			name:    "no json",
-			raw:    "run docker images",
+			raw:     "run docker images",
 			wantErr: true,
 		},
 		{
