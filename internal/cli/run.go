@@ -3,6 +3,8 @@ package cli
 import (
 	"fmt"
 	"io"
+
+	"ask/internal/host"
 )
 
 // Run is the CLI entrypoint. argv is os.Args[1:].
@@ -22,7 +24,14 @@ func Run(argv []string, stdout, stderr io.Writer) int {
 		return 0
 	}
 
-	if opts.Query == "" && !opts.ShowContext {
+	if opts.ShowContext {
+		fmt.Fprintln(stdout, host.Detect().Summary())
+		if opts.Query == "" {
+			return 0
+		}
+	}
+
+	if opts.Query == "" {
 		writeHelp(stderr)
 		return 2
 	}
